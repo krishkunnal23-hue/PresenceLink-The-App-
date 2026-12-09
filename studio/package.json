@@ -1,0 +1,26 @@
+{
+  "name": "presencelink-studio",
+  "productName": "PresenceLink Studio",
+  "version": "0.1.0",
+  "description": "Windows coding workspace and PresenceLink LAN camera viewer",
+  "private": true,
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "npm run build && electron .",
+    "build": "vite build --base ./",
+    "test": "node --test",
+    "package:windows": "npm run build && electron-packager . PresenceLink-Studio --platform=win32 --arch=x64 --out=release --overwrite --asar --ignore=\"^/(src|public|tests|release|\\.github)(/|$)\""
+  },
+  "devDependencies": {
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/lang-javascript": "6.2.5",
+    "@codemirror/language": "6.13.1",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/theme-one-dark": "6.1.3",
+    "@codemirror/view": "6.44.2",
+    "@electron/packager": "20.3.1",
+    "codemirror": "6.0.2",
+    "electron": "45.6.2",
+    "vite": "8.4.2"
+  }
+}

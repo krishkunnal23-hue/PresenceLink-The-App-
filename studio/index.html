@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob:; worker-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>PresenceLink Studio</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brandmark" aria-hidden="true"><i></i><i></i><i></i></span><span>PresenceLink <strong>Studio</strong></span></div>
+      <span class="workspace-tag">LOCAL WORKSPACE</span>
+    </div>
+  </header>
+  <main class="workspace">
+    <section class="intro" aria-labelledby="page-title">
+      <div><h1 id="page-title">Coding workspace<span>.</span></h1><p>Write and test code alongside your webcam and second-device camera.</p></div>
+      <div class="file-actions"><button id="save" class="button muted-button" type="button"><span aria-hidden="true">↓</span> Save file</button><button id="run" class="button primary" type="button"><span aria-hidden="true">▸</span> Run code <kbd>Ctrl ↵</kbd></button></div>
+    </section>
+    <div class="workspace-grid">
+      <section class="editor-panel panel" aria-label="Code workspace">
+        <div class="panel-bar editor-bar">
+          <div class="file-tab"><span class="js-icon" aria-hidden="true">JS</span> solution.js</div>
+          <span class="language">JavaScript</span>
+        </div>
+        <div id="editor"></div>
+        <div class="editor-status"><span id="position">Ln 1, Col 1</span><span>2 spaces <span class="separator">·</span> UTF-8</span></div>
+        <div class="panel-bar output-bar"><h2>Output</h2><button type="button" id="clear" class="text-button">Clear</button></div>
+        <pre id="output" role="log" aria-label="Code output">Run your code to see the result here.</pre>
+      </section>
+      <aside class="sidebar" aria-label="Invigilation and exercise">
+        <section class="panel camera-panel" aria-labelledby="camera-title">
+          <div class="panel-bar camera-bar"><h2 id="camera-title">Invigilator view</h2><span id="badge" class="badge" data-state="demo"><i></i><span>Demo</span></span></div>
+          <div class="camera-body">
+            <div id="viewport" class="viewport" data-state="demo">
+              <div class="demo-image"></div>
+              <img id="live-frame" alt="Live video from the second-device camera" hidden>
+              <div id="viewport-message" class="viewport-message" hidden></div>
+              <span id="image-label" class="image-label">DEMO CAMERA</span>
+              <button id="expand" type="button" class="expand" title="Toggle camera fullscreen" aria-label="Toggle camera fullscreen"><span aria-hidden="true">⛶</span></button>
+            </div>
+            <form id="camera-form">
+              <label for="address">Second-device address</label>
+              <input id="address" type="text" placeholder="http://192.168.1.42:5000" spellcheck="false" autocomplete="off" maxlength="2048" required>
+              <p id="camera-note" role="status">Paste the Windows URL printed by the PresenceLink streamer.</p>
+              <div class="camera-actions"><button id="connect" class="button camera-connect" type="submit">Connect camera</button><button id="demo" class="button muted-button" type="button" hidden>Back to demo</button></div>
+            </form>
+          </div>
+        </section>
+        <section class="panel camera-panel" aria-labelledby="local-camera-title">
+          <div class="panel-bar camera-bar"><h2 id="local-camera-title">My camera</h2></div>
+          <div class="camera-body">
+            <video id="local-camera-preview" class="viewport local-camera-preview" aria-label="My webcam preview" muted playsinline hidden></video>
+            <div class="local-camera-actions">
+              <button id="local-camera-toggle" class="button camera-connect" type="button">Turn on camera</button>
+              <p id="local-camera-status" role="status">Camera off</p>
+            </div>
+          </div>
+        </section>
+        <section class="panel exercise" aria-labelledby="exercise-title">
+          <div class="panel-bar exercise-bar"><h2 id="exercise-title">Practice prompt</h2></div>
+          <div class="exercise-body">
+            <h3>Find the longest word</h3>
+            <p>Return the longest word in a string. If two words tie, return the first one. Return an empty string if the input is blank.</p>
+            <div class="example"><span>EXAMPLE</span><code>longestWord("write clear code")</code><code class="example-result">→ "write"</code></div>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
